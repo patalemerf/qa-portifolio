@@ -1,0 +1,14 @@
+
+# Dependências
+node_modules/
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+
+# Arquivos de ambiente
+.env
+.env.*
+
+# Logs
+npm-debug.log*

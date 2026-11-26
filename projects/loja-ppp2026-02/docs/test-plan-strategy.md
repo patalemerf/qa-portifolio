@@ -1,87 +1,56 @@
-# Plano e Estratégia de Testes — Loja PPP
+# Plano e Estratégia de Testes Adaptada
 
-*Modelo adaptado com referência à ISO/IEC/IEEE 29119-3.*
+Baseado na ISO/IEC/IEEE 29119-3.
 
 ## 1. Épico e Estimativa Geral de Esforço em Testes
 
-### EP-01 — Realizar compras na Loja PPP
+**Épico EP-01 — Realizar compras na Loja PPP**
 
-**Descrição:**
+Validar os principais fluxos de compra da aplicação, considerando as regras de negócio relacionadas ao gerenciamento do carrinho, cálculo de valores, aplicação de descontos, frete, classificação de clientes VIP e controle de estoque.
 
-Como cliente, quero acessar a loja, consultar produtos, organizar meu carrinho e finalizar minhas compras, para adquirir os produtos disponíveis e utilizar os benefícios oferecidos pela loja.
+A estratégia prioriza os fluxos de maior risco para o negócio e para a experiência do usuário, considerando o tempo disponível para execução.
 
-**Objetivo dos testes:**
-
-Avaliar os principais fluxos de compra da Loja PPP, verificando o funcionamento das funcionalidades, o cumprimento das regras de negócio e o comportamento da aplicação nas camadas Web e API.
-
-A execução será orientada por riscos e prioridades, considerando o tempo disponível para o projeto. Portanto, nem todas as funcionalidades terão cobertura aprofundada.
-
-**Estimativa geral de esforço:**
-
-O esforço será estimado inicialmente por tamanho relativo (P: pequeno, M: médio, G: grande), considerando planejamento, desenho, execução manual, exploração e automação.
-
-A estimativa poderá ser revisada conforme a exploração da aplicação e a identificação de necessidades adicionais.
+**Estimativa geral:** esforço reduzido, com foco em sessões exploratórias direcionadas e automação de cenários selecionados.
 
 ## 2. User Stories e Estimativa de Esforço em Testes
 
-As User Stories abaixo foram elaboradas a partir das funcionalidades e regras de negócio descritas na documentação da aplicação. São histórias propostas para organizar o planejamento de testes, não requisitos oficiais fornecidos pelo projeto.
-
-| Código | Descrição | Prioridade | Esforço |
+| ID | User Story | Prioridade | Esforço estimado |
 |---|---|---|---|
-| US-01 | Como cliente, quero realizar login para acessar minha conta. | Alta | M |
-| US-02 | Como visitante, quero realizar meu cadastro para poder comprar na loja. | Média | M |
-| US-03 | Como cliente, quero consultar os produtos disponíveis para escolher o que desejo comprar. | Média | P |
-| US-04 | Como cliente, quero adicionar, alterar e remover produtos do carrinho para organizar minha compra. | Alta | G |
-| US-05 | Como cliente, quero finalizar minha compra para concluir o pedido. | Alta | G |
-| US-06 | Como cliente, quero visualizar os valores de desconto e frete aplicados à minha compra. | Alta | M |
-| US-07 | Como cliente, quero ter minha condição VIP atualizada ao atingir o valor acumulado de compras estabelecido pela loja. | Alta | M |
+| US-01 | Realizar login na aplicação | Alta | Baixo |
+| US-02 | Realizar cadastro de usuário | Média | Baixo |
+| US-03 | Consultar produtos disponíveis | Média | Baixo |
+| US-04 | Gerenciar produtos no carrinho | Alta | Médio |
+| US-05 | Finalizar uma compra | Alta | Médio |
+| US-06 | Aplicar desconto e calcular frete conforme regras de negócio | Alta | Médio |
+| US-07 | Atualizar classificação do cliente para VIP ao atingir R$ 300,00 em compras | Alta | Médio |
 
-**Critério de priorização:**
+As prioridades foram definidas considerando o impacto das funcionalidades no fluxo de compra e as regras de negócio envolvidas.
 
-- **Alta:** funcionalidade diretamente relacionada aos principais fluxos de compra ou a regras de negócio relevantes.
-- **Média:** funcionalidade importante para a utilização da loja, mas que não será o foco principal das validações deste projeto.
+## 3. Condições de Teste e Camadas de Teste
 
-A priorização considera a relevância funcional e os riscos associados. As histórias selecionadas para execução serão detalhadas nas próximas seções.
+As condições de teste foram definidas a partir das funcionalidades e regras de negócio identificadas na documentação da aplicação.
 
-## 3. Condições de Teste e Camadas
-
-Serão selecionadas condições de teste relacionadas às histórias de maior prioridade, considerando a viabilidade de execução e o tempo disponível.
-
-### US-04 — Gerenciar produtos no carrinho
-
-| ID | Condição | Resultado esperado | Camada |
+| ID | Condição de teste | User Story relacionada | Camada |
 |---|---|---|---|
-| CT-01 | Adicionar produto com estoque disponível ao carrinho. | Produto adicionado corretamente. | Web |
-| CT-02 | Tentar adicionar produto sem estoque disponível. | Operação rejeitada com resposta HTTP 422. | API |
-| CT-03 | Tentar adicionar quantidade superior ao estoque disponível. | Operação rejeitada e quantidade não ultrapassa o estoque. | API |
+| CT-01 | Validar autenticação de usuário com credenciais válidas e inválidas | US-01 | API / Web |
+| CT-02 | Validar cadastro de usuário e tratamento de dados inválidos ou duplicados | US-02 | API / Web |
+| CT-03 | Validar consulta e disponibilidade dos produtos | US-03 | API / Web |
+| CT-04 | Validar inclusão, alteração e remoção de produtos no carrinho | US-04 | API / Web |
+| CT-05 | Validar os limites de quantidade conforme o estoque disponível | US-04 | API / Web |
+| CT-06 | Validar o cálculo dos valores e a finalização da compra | US-05 / US-06 | API / Web |
+| CT-07 | Validar desconto para pagamento em dinheiro e cálculo do frete | US-06 | API / Web |
+| CT-08 | Validar a classificação VIP e a aplicação do benefício de frete grátis | US-07 | API / Web |
+| CT-09 | Validar a atualização do estoque após a finalização da compra | US-05 | API |
 
-### US-05 e US-06 — Finalizar compra e aplicar valores
+As condições serão utilizadas como referência durante as sessões exploratórias e na seleção de cenários para automação. Não haverá execução individual de todos os itens como casos de teste formais.
 
-| ID | Condição | Resultado esperado | Camada |
-|---|---|---|---|
-| CT-04 | Realizar checkout com pagamento em dinheiro para cliente não VIP. | Aplicação de 10% de desconto sobre o subtotal e frete de R$ 20,00. | API |
-| CT-05 | Realizar checkout com cliente VIP. | Aplicação de frete grátis. | API |
+## 4. Estratégia de Teste Exploratório
 
-### US-07 — Classificação VIP
+A execução manual será realizada exclusivamente por meio de sessões de teste exploratório, com objetivos e funcionalidades definidos previamente.
 
-| ID | Condição | Resultado esperado | Camada |
-|---|---|---|---|
-| CT-06 | Cliente não VIP realiza compra que atinge R$ 300,00 acumulados. | Cliente passa a ser VIP após a compra, mas ainda paga o frete nessa transação. | API |
-| CT-07 | Cliente que já é VIP realiza nova compra. | Frete grátis aplicado. | API |
+Essa abordagem permite investigar os fluxos da aplicação, adaptar os testes conforme os resultados observados e identificar comportamentos inesperados sem depender exclusivamente de casos de teste previamente documentados.
 
-**Seleção para execução manual:**
-
-Serão priorizados três casos de teste:
-
-1. CT-04 — Validação dos cálculos de desconto e frete no checkout.
-2. CT-06 — Validação da mudança de cliente não VIP para VIP ao atingir R$ 300,00.
-3. CT-03 — Validação do limite de estoque na inclusão de produtos no carrinho.
-
-As demais condições poderão ser exploradas ou utilizadas como apoio durante as validações, conforme a disponibilidade de tempo.
-
-## 4. Missões de Teste Exploratório
-
-Os testes exploratórios serão realizados por meio de sessões com objetivos definidos, permitindo investigar os fluxos da aplicação sem depender exclusivamente de casos de teste previamente documentados.
+As sessões serão priorizadas conforme os riscos e o tempo disponível.
 
 ### Missão 1 — Exploração do carrinho de compras
 
@@ -115,78 +84,71 @@ Os testes exploratórios serão realizados por meio de sessões com objetivos de
 
 **Resultado esperado:** identificar divergências nos cálculos, na aplicação das regras de negócio ou na atualização das informações da compra.
 
-Os resultados das sessões serão registrados, incluindo funcionalidades exploradas, observações, evidências e possíveis defeitos identificados.
+### Registro das sessões
+
+Os resultados das sessões exploratórias serão registrados considerando:
+- Funcionalidades e fluxos explorados.
+- Dados utilizados.
+- Comportamentos observados.
+- Evidências coletadas, como capturas de tela e respostas da API.
+- Possíveis defeitos identificados.
+
+A execução será limitada ao escopo priorizado, sem a obrigatoriedade de explorar todas as combinações possíveis.
 
 ## 5. Testes Não Funcionais
 
-Será realizado um teste de performance para avaliar o comportamento da API diante de uma carga controlada.
+Será realizada uma avaliação exploratória de desempenho utilizando **k6**, com foco no endpoint de consulta de produtos:
 
-| Tipo | Teste | Resultado esperado |
-|---|---|---|
-| Performance | Executar requisições simultâneas ao endpoint GET /api/products utilizando k6. | API deve responder às requisições, apresentando tempos de resposta e taxa de falhas que possam ser analisados. |
+`GET /api/products`
 
-**Ferramenta:** k6.
+**Objetivo:** observar o comportamento da API sob diferentes níveis de carga.
 
 **Métricas observadas:**
 - Tempo médio de resposta.
-- Percentil 90 e 95 (p90 e p95).
-- Taxa de falhas.
-- Quantidade de requisições realizadas.
+- Percentil 90 (p90) e percentil 95 (p95).
+- Taxa de requisições com erro.
+- Comportamento da aplicação durante a execução.
 
-A carga e a duração do teste serão definidas antes da execução, considerando o ambiente local e as características da aplicação.
+Como não existem requisitos formais de desempenho ou limites de aceitação definidos, os resultados serão utilizados como referência para análise, sem classificar automaticamente os tempos observados como aprovados ou reprovados.
 
-Como não existe uma meta formal de performance fornecida pelo projeto, os resultados serão analisados de forma exploratória, sem estabelecer limites de aprovação arbitrários.
+## 6. Estratégia de Automação
 
-## 6. Automação de Testes
+A automação será direcionada a cenários selecionados a partir das regras de negócio e dos riscos identificados, complementando a exploração manual.
 
-Serão implementados três testes automatizados, contemplando as camadas Web, API e performance.
-
-| ID | Condição | Resultado esperado | Camada |
+| ID | Cenário | Ferramenta | Camada |
 |---|---|---|---|
-| AT-01 | Realizar login com credenciais válidas e adicionar um produto ao carrinho. | Login realizado com sucesso e produto incluído no carrinho. | Web — Cypress |
-| AT-02 | Tentar adicionar ao carrinho um produto sem estoque disponível. | API retorna HTTP 422 e apresenta a rejeição da operação. | API — Postman/Newman ou JavaScript |
-| AT-03 | Executar requisições ao endpoint GET /api/products sob carga controlada. | Requisições executadas e métricas de performance coletadas para análise. | Performance — k6 |
+| AT-01 | Validar login e inclusão de produto no carrinho | Cypress | Web |
+| AT-02 | Validar tentativa de inclusão de produto sem estoque e retorno HTTP 422 | A definir | API |
+| AT-03 | Avaliar desempenho do endpoint de consulta de produtos | k6 | Performance |
 
-A seleção considera a relevância dos fluxos, a possibilidade de repetição e a demonstração prática das ferramentas estudadas na mentoria.
+A seleção dos cenários poderá ser ajustada conforme os resultados encontrados durante a exploração.
 
-## 7. Mapeamento dos Dados de Teste
+## 7. Dados de Teste
 
-A massa de dados inicial será fornecida pela própria aplicação.
+Serão utilizados inicialmente os dados disponibilizados pela aplicação:
 
-| Dado | Tipo | Responsável | Status |
-|---|---|---|---|
-| Ana Silva — R$ 0,00 em compras | Cliente não VIP | Projeto | Disponível |
-| Bruno Souza — R$ 280,00 em compras | Cliente não VIP | Projeto | Disponível |
-| Carla Lima — R$ 450,00 em compras | Cliente VIP | Projeto | Disponível |
-| Teclado Mecânico — estoque 10 | Produto com estoque disponível | Projeto | Disponível |
-| Mouse Sem Fio — estoque 5 | Produto com estoque disponível | Projeto | Disponível |
-| Monitor 24" Full HD — estoque 0 | Produto sem estoque | Projeto | Disponível |
-| Dados adicionais para atingir o limite VIP | Massa complementar | QA | A preparar, se necessário |
+**Usuários:**
 
-**Restrição conhecida:**
+| Usuário | E-mail | Senha | Total em compras | Classificação |
+|---|---|---|---|---|
+| Ana Silva | ana@email.com | 123456 | R$ 0,00 | Não VIP |
+| Bruno Souza | bruno@email.com | 123456 | R$ 280,00 | Não VIP |
+| Carla Lima | carla@email.com | 123456 | R$ 450,00 | VIP |
 
-A aplicação utiliza banco de dados em memória. Ao reiniciar o servidor, os dados retornam ao estado inicial.
+**Produtos:**
 
-Será necessário controlar a preparação dos dados e a ordem de execução dos testes para evitar interferências entre as validações.
+| Produto | Preço | Estoque inicial |
+|---|---:|---:|
+| Teclado Mecânico | R$ 250,00 | 10 |
+| Mouse Sem Fio | R$ 89,90 | 5 |
+| Monitor 24" Full HD | R$ 899,00 | 0 |
+
+Dados adicionais poderão ser criados conforme a necessidade das sessões exploratórias.
+
+**Observação:** a aplicação utiliza banco de dados em memória, portanto os dados são reinicializados quando o servidor é reiniciado.
 
 ## 8. Defeitos Conhecidos
 
-Até o momento, não foram registrados defeitos confirmados na aplicação.
+Até o momento, nenhum defeito foi confirmado.
 
-Os comportamentos identificados durante a exploração e execução dos testes serão documentados nesta seção, utilizando a seguinte estrutura:
-
-| ID | Defeito | Camada |
-|---|---|---|
-| A preencher | A preencher após identificação e confirmação do defeito. | Web / API |
-
-Os defeitos encontrados também terão relatórios individuais, contendo descrição, passos para reprodução, resultado esperado, resultado obtido, evidências e severidade, quando aplicável.
-
----
-
-## Considerações finais
-
-O planejamento foi elaborado considerando o escopo da Loja PPP, as regras de negócio disponíveis e o tempo destinado à execução do projeto.
-
-A seleção de histórias e condições de teste prioriza os fluxos de compra, o controle de estoque e as regras financeiras, sem a pretensão de cobrir integralmente todas as funcionalidades.
-
-A estratégia poderá ser ajustada conforme os resultados da exploração e a identificação de novos riscos ou comportamentos relevantes.
+Possíveis problemas identificados durante as sessões exploratórias serão registrados individualmente, com descrição, passos para reprodução, resultado esperado, resultado obtido e evidências disponíveis.

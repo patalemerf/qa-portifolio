@@ -11,8 +11,8 @@
 | Testador | Patrícia Figueredo
 | Data | 25/11/2026 |
 | Ambiente | Local — aplicação executada em localhost:3030 |
-| Duração planejada | 45 minutos |
-| Duração realizada | 45 minutos |
+| Duração planejada | 1 hora |
+| Duração realizada | 1 hora |
 | Status | Concluída |
 
 ## 2. Test Charter
@@ -119,5 +119,3 @@ Foi observado um possível problema de usabilidade na apresentação do estoque:
 **Conclusão:**
 
 Os principais fluxos de gerenciamento do carrinho foram explorados. As validações de estoque apresentaram comportamento funcional esperado nos cenários executados, mas foi identificada uma oportunidade de melhoria na comunicação visual da disponibilidade dos produtos.
-
-A sessão permanecerá aberta até a investigação da consistência entre os dados do carrinho apresentados na interface e os retornados pela API.
